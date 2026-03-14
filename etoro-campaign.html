@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eToro Campaign Strategy — Copywriter Portfolio</title>
+  <meta name="description" content="Full campaign strategy for eToro: messaging, audience segmentation, channel plan, and copy samples." />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --bg-card: #0f1629;
+      --accent: #00c853;
+      --accent-soft: rgba(0, 200, 83, 0.12);
+      --accent2: #ff7a59;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: rgba(156, 163, 175, 0.18);
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.8);
+      --radius: 16px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: radial-gradient(circle at top, #111827 0, #050816 45%, #020617 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(5,8,22,.92), rgba(5,8,22,.4), transparent);
+      border-bottom: 1px solid rgba(55,65,81,.5);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto;
+      height: 60px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { font-size: .85rem; color: var(--muted); }
+    .nav-brand strong { color: var(--text); }
+    .nav-back {
+      font-size: .82rem; color: var(--muted); text-decoration: none;
+      display: flex; align-items: center; gap: .35rem;
+      transition: color .2s;
+    }
+    .nav-back:hover { color: var(--text); }
+
+    /* ── LAYOUT ── */
+    .page { max-width: 860px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+
+    /* ── HERO ── */
+    .hero {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      padding: 3rem 3rem 2.5rem;
+      margin-bottom: 3.5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 80% 20%, rgba(0,200,83,.08), transparent);
+      pointer-events: none;
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid rgba(0,200,83,.25);
+      border-radius: 999px; padding: .3rem .85rem; margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -.03em; margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted); max-width: 580px; margin-bottom: 2rem;
+    }
+    .meta-row {
+      display: flex; flex-wrap: wrap; gap: .75rem;
+    }
+    .meta-pill {
+      font-size: .78rem; color: var(--muted);
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      border-radius: 999px; padding: .3rem .85rem;
+    }
+    .meta-pill strong { color: var(--text); }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 3.5rem; }
+    .section-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: .6rem;
+    }
+    .section h2 {
+      font-size: 1.5rem; font-weight: 700;
+      letter-spacing: -.02em; margin-bottom: .5rem;
+    }
+    .section-intro { font-size: .97rem; color: var(--muted); margin-bottom: 1.75rem; }
+
+    /* ── CARDS ── */
+    .cards { display: grid; gap: 1rem; }
+    .cards-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .cards-3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+    }
+    .card-icon {
+      font-size: 1.5rem; margin-bottom: .75rem;
+      display: block;
+    }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+    .card p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .card ul { list-style: none; padding: 0; }
+    .card ul li {
+      font-size: .88rem; color: var(--muted);
+      padding: .25rem 0; border-bottom: 1px solid rgba(255,255,255,.04);
+      display: flex; align-items: flex-start; gap: .5rem;
+    }
+    .card ul li:last-child { border-bottom: none; }
+    .card ul li::before { content: "→"; color: var(--accent); flex-shrink: 0; }
+
+    /* ── AUDIENCE TABLE ── */
+    .audience-table {
+      width: 100%; border-collapse: collapse;
+      font-size: .88rem;
+    }
+    .audience-table th {
+      text-align: left; padding: .75rem 1rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .audience-table td {
+      padding: .9rem 1rem; vertical-align: top;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      color: var(--muted);
+    }
+    .audience-table td:first-child { color: var(--text); font-weight: 600; }
+    .audience-table tr:last-child td { border-bottom: none; }
+    .tag-inline {
+      display: inline-block; font-size: .72rem; font-weight: 600;
+      padding: .15rem .55rem; border-radius: 999px; margin: .1rem;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(0,200,83,.2);
+    }
+    .tag-inline.orange {
+      background: rgba(255,122,89,.1); color: var(--accent2);
+      border-color: rgba(255,122,89,.25);
+    }
+
+    /* ── FUNNEL STEPS ── */
+    .funnel { display: flex; flex-direction: column; gap: .75rem; }
+    .funnel-step {
+      display: grid; grid-template-columns: 48px 1fr;
+      gap: 1rem; align-items: start;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem 1.5rem;
+    }
+    .funnel-num {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent-soft); border: 1px solid rgba(0,200,83,.3);
+      color: var(--accent); font-weight: 800; font-size: .9rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .funnel-body h4 { font-size: .97rem; font-weight: 700; margin-bottom: .3rem; }
+    .funnel-body p { font-size: .87rem; color: var(--muted); }
+
+    /* ── COPY SAMPLES ── */
+    .copy-sample {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; margin-bottom: 1.25rem;
+    }
+    .copy-sample-header {
+      padding: .75rem 1.25rem;
+      background: rgba(255,255,255,.03);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .copy-sample-label {
+      font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .copy-sample-tag {
+      font-size: .72rem; background: var(--accent-soft);
+      color: var(--accent); border-radius: 999px; padding: .2rem .65rem;
+      font-weight: 600;
+    }
+    .copy-sample-body { padding: 1.5rem 1.25rem; }
+    .copy-sample-body .headline {
+      font-size: 1.3rem; font-weight: 800;
+      letter-spacing: -.02em; margin-bottom: .6rem;
+    }
+    .copy-sample-body .subhead {
+      font-size: .95rem; color: var(--muted); margin-bottom: 1rem;
+    }
+    .copy-sample-body .cta-line {
+      display: inline-block; font-size: .88rem; font-weight: 700;
+      color: var(--bg); background: var(--accent);
+      border-radius: 999px; padding: .55rem 1.4rem; margin-top: .5rem;
+    }
+    .copy-sample-body .body-copy {
+      font-size: .9rem; color: var(--muted); line-height: 1.75;
+      white-space: pre-line;
+    }
+    .copy-sample-body .subject {
+      font-size: .88rem; font-weight: 700;
+      margin-bottom: .5rem; color: var(--text);
+    }
+
+    /* ── CHANNEL GRID ── */
+    .channel-row {
+      display: grid; grid-template-columns: 160px 1fr;
+      gap: 1rem; align-items: start;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem 1.5rem;
+      margin-bottom: .75rem;
+    }
+    .channel-name { font-weight: 700; font-size: .97rem; }
+    .channel-role { font-size: .82rem; color: var(--accent); margin-top: .2rem; }
+    .channel-detail { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── KPIs ── */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .kpi {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem 1.25rem 1rem;
+    }
+    .kpi-value {
+      font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em;
+      color: var(--accent); margin-bottom: .25rem;
+    }
+    .kpi-label { font-size: .82rem; color: var(--muted); }
+
+    /* ── TIMELINE ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .tl-item {
+      display: grid; grid-template-columns: 110px 1fr;
+      gap: 1.5rem; position: relative; padding-bottom: 1.5rem;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute; left: 109px; top: 8px; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .tl-item:last-child::before { display: none; }
+    .tl-phase {
+      font-size: .78rem; font-weight: 700; color: var(--accent);
+      text-align: right; padding-top: .1rem;
+    }
+    .tl-content { padding-left: 1.5rem; }
+    .tl-content h4 { font-size: .97rem; font-weight: 700; margin-bottom: .3rem; }
+    .tl-content p { font-size: .87rem; color: var(--muted); }
+
+    /* ── DIVIDER ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hero { padding: 2rem 1.5rem; }
+      .page { padding: 2.5rem 1.25rem 5rem; }
+      .channel-row { grid-template-columns: 1fr; }
+      .tl-item { grid-template-columns: 80px 1fr; }
+      .tl-item::before { left: 79px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand"><strong>Campaign Strategy</strong> — eToro</span>
+    <a class="nav-back" href="index.html">← Back to portfolio</a>
+  </div>
+</nav>
+
+<main class="page">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-kicker">Campaign Strategy</div>
+    <h1>Invest in <span>what moves you.</span><br />An eToro growth campaign.</h1>
+    <p class="hero-sub">
+      A full-funnel acquisition and activation campaign designed to grow eToro's registered user base,
+      boost first-investment conversions, and deepen engagement among existing traders —
+      anchored in social proof, simplicity, and the aspirational power of community-driven investing.
+    </p>
+    <div class="meta-row">
+      <div class="meta-pill"><strong>Brand:</strong> eToro</div>
+      <div class="meta-pill"><strong>Type:</strong> Acquisition + Retention</div>
+      <div class="meta-pill"><strong>Channels:</strong> Paid social, CRM, Influencer, OOH</div>
+      <div class="meta-pill"><strong>Duration:</strong> 12 weeks</div>
+      <div class="meta-pill"><strong>Primary KPI:</strong> First-investment rate</div>
+    </div>
+  </div>
+
+  <!-- ── 1. STRATEGIC BRIEF ── -->
+  <section class="section">
+    <div class="section-label">01 — Strategic Brief</div>
+    <h2>The challenge & opportunity</h2>
+    <p class="section-intro">
+      eToro operates in a crowded fintech space. Most competitors talk to advanced traders.
+      eToro's edge is its social layer — the ability to see, follow, and copy real investors.
+      The campaign leans into that differentiator to attract first-time investors and re-engage dormant users.
+    </p>
+    <div class="cards cards-2">
+      <div class="card">
+        <span class="card-icon">🔍</span>
+        <h3>Core insight</h3>
+        <p>People don't hesitate to invest because they lack money — they hesitate because investing feels like a world built for someone else. eToro's social feed makes it personal, visible, and learnable.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎯</span>
+        <h3>Campaign idea</h3>
+        <p><strong>"Invest in what moves you"</strong> — your portfolio is an expression of your values, curiosity, and ambitions. Real people. Real moves. Copy the investor, not just the trade.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚡</span>
+        <h3>The tension we exploit</h3>
+        <p>Everyone tracks their favourite stocks casually. Very few act on it. The campaign turns passive interest into a first investment by making the step feel tiny and the community feel welcoming.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏆</span>
+        <h3>Competitive angle</h3>
+        <p>While competitors rely on low fees and charts, we lead with people and stories. The product feature isn't CopyTrader™ — the feeling is "someone like me is already doing this."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2. AUDIENCE ── -->
+  <section class="section">
+    <div class="section-label">02 — Audience Segments</div>
+    <h2>Who we're talking to</h2>
+    <p class="section-intro">Three distinct segments, each needing a different emotional unlock.</p>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table class="audience-table">
+        <thead>
+          <tr>
+            <th>Segment</th>
+            <th>Profile</th>
+            <th>Barrier</th>
+            <th>Message unlock</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The Curious Newcomer</td>
+            <td>Ages 22–35, earns £25–50K, follows finance content, has never invested</td>
+            <td>"I don't know enough yet"</td>
+            <td>You don't need to know everything — just follow someone who does</td>
+            <td><span class="tag-inline">Primary</span></td>
+          </tr>
+          <tr>
+            <td>The Passive Holder</td>
+            <td>Registered user, deposited but never invested — sitting on idle cash</td>
+            <td>"I'm waiting for the right moment"</td>
+            <td>The right moment is a myth. The right community is here now.</td>
+            <td><span class="tag-inline">Primary</span></td>
+          </tr>
+          <tr>
+            <td>The Values Investor</td>
+            <td>Ages 28–45, ESG-aware, wants money to reflect beliefs</td>
+            <td>"Investing feels misaligned with my values"</td>
+            <td>Your portfolio can be as intentional as everything else you choose</td>
+            <td><span class="tag-inline orange">Secondary</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── 3. MESSAGING ── -->
+  <section class="section">
+    <div class="section-label">03 — Messaging Architecture</div>
+    <h2>What we say, and how</h2>
+    <p class="section-intro">One campaign idea expressed across three message layers — each doing a specific job.</p>
+    <div class="cards cards-3">
+      <div class="card">
+        <h3>Campaign line</h3>
+        <p style="color:var(--text); font-weight:700; font-size:1rem; margin-bottom:.5rem;">"Invest in what moves you."</p>
+        <p>The master line. Doubles as emotional (your passions) and literal (markets that move). Works in every format from a billboard to a push notification.</p>
+      </div>
+      <div class="card">
+        <h3>Social proof hook</h3>
+        <p style="color:var(--text); font-weight:700; font-size:1rem; margin-bottom:.5rem;">"30 million investors. One of them thinks like you."</p>
+        <p>Makes the scale of the community feel personally relevant rather than intimidating. Drives curiosity to explore Popular Investors.</p>
+      </div>
+      <div class="card">
+        <h3>Simplicity hook</h3>
+        <p style="color:var(--text); font-weight:700; font-size:1rem; margin-bottom:.5rem;">"Start with $10. Or follow someone who started yesterday."</p>
+        <p>Removes the two biggest blockers simultaneously — fear of losing big, and fear of being behind. Pairs with CopyTrader feature.</p>
+      </div>
+      <div class="card">
+        <h3>Urgency/FOMO layer</h3>
+        <p style="color:var(--text); font-weight:700; font-size:1rem; margin-bottom:.5rem;">"While you were watching, they were investing."</p>
+        <p>Retargeting message for passive browsers. Acknowledges their passive behaviour without shaming — redirects it into action.</p>
+      </div>
+      <div class="card">
+        <h3>Values layer</h3>
+        <p style="color:var(--text); font-weight:700; font-size:1rem; margin-bottom:.5rem;">"Your portfolio. Your principles."</p>
+        <p>ESG-focused message for the values investor segment. Promotes thematic portfolios — clean energy, tech-for-good, etc.</p>
+      </div>
+      <div class="card">
+        <h3>Re-engagement</h3>
+        <p style="color:var(--text); font-weight:700; font-size:1rem; margin-bottom:.5rem;">"Your money's been patient long enough."</p>
+        <p>Email & push message for the Passive Holder. Friendly nudge that your idle deposit is waiting for you to do something with it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 4. FUNNEL ── -->
+  <section class="section">
+    <div class="section-label">04 — Conversion Funnel</div>
+    <h2>From stranger to investor</h2>
+    <p class="section-intro">Each stage has a specific job, message, and CTA — designed to reduce friction at every step.</p>
+    <div class="funnel">
+      <div class="funnel-step">
+        <div class="funnel-num">1</div>
+        <div class="funnel-body">
+          <h4>Awareness — Make them feel seen</h4>
+          <p>Paid social video ads (15s) featuring real Popular Investors talking about what they invest in and why. No jargon. The hook: "I invest in companies I actually care about." Targets lookalike audiences and finance-content viewers.</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">2</div>
+        <div class="funnel-body">
+          <h4>Consideration — Remove the knowledge barrier</h4>
+          <p>Retargeting ads and landing page content featuring "Start with $10" and CopyTrader explainers. Content-led approach: short-form carousels showing how copying a Popular Investor works in 3 taps. Reduces perceived complexity.</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">3</div>
+        <div class="funnel-body">
+          <h4>Registration — Make signing up feel like joining</h4>
+          <p>Onboarding copy framed as "joining a community" rather than "opening an account." Welcome email introduces three Popular Investors matched to the user's stated interests. Personalisation drives early engagement and reduces drop-off.</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">4</div>
+        <div class="funnel-body">
+          <h4>First investment — The critical conversion moment</h4>
+          <p>In-app nudge sequence over 7 days post-deposit. Day 1: introduce your matched Popular Investors. Day 3: "Your $10 could be working right now." Day 7: social proof notification — "14,000 investors added to [trending portfolio] this week." Each nudge is a single tap to act.</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">5</div>
+        <div class="funnel-body">
+          <h4>Retention — Turn investors into advocates</h4>
+          <p>Monthly performance digest email with shareable "My Portfolio Story" card. CopyTrader milestone notifications. Referral mechanic: "Share your portfolio theme, give a friend $10 to start." Community content features real users' journeys.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 5. COPY SAMPLES ── -->
+  <section class="section">
+    <div class="section-label">05 — Copy Samples</div>
+    <h2>The work itself</h2>
+    <p class="section-intro">Ready-to-use copy across four key touchpoints.</p>
+
+    <!-- Ad 1 -->
+    <div class="copy-sample">
+      <div class="copy-sample-header">
+        <span class="copy-sample-label">Paid Social — Video Ad (15s) Voiceover</span>
+        <span class="copy-sample-tag">Awareness</span>
+      </div>
+      <div class="copy-sample-body">
+        <div class="body-copy">
+[Opens on real eToro user, relaxed setting]
+
+"I don't follow the news to know what to invest in.
+I follow people who do.
+
+On eToro, I copy investors who actually understand the companies I care about.
+My first investment was $25.
+
+That was two years ago."
+
+[Cut to app — single tap to copy a Popular Investor]
+
+VO: "Start investing today. From $10."
+
+[Super: eToro. Invest in what moves you.]
+        </div>
+        <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border);">
+          <span style="font-size:.78rem; color:var(--muted);">Note: Past performance is not an indication of future results. Capital at risk. eToro is authorised and regulated.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad 2 -->
+    <div class="copy-sample">
+      <div class="copy-sample-header">
+        <span class="copy-sample-label">Paid Social — Static Ad (Instagram/Facebook)</span>
+        <span class="copy-sample-tag">Consideration</span>
+      </div>
+      <div class="copy-sample-body">
+        <div class="headline">You don't need to pick stocks.<br/>You need to pick the right investor to follow.</div>
+        <div class="subhead">30 million people are already investing on eToro. Some of them think exactly like you.</div>
+        <a class="cta-line" href="#">See who's trending →</a>
+        <div style="margin-top:1rem; font-size:.78rem; color:var(--muted);">Capital at risk.</div>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="copy-sample">
+      <div class="copy-sample-header">
+        <span class="copy-sample-label">Email — Day 3 Nudge to Passive Holder</span>
+        <span class="copy-sample-tag">Activation</span>
+      </div>
+      <div class="copy-sample-body">
+        <div class="subject">Subject: Your money's been patient long enough, [First name]</div>
+        <div class="body-copy">
+Hey [First name],
+
+You deposited £[X] a little while back.
+It's still there, doing nothing.
+
+That's not a problem — but it could be an opportunity.
+
+Right now, some of the most-copied investors on eToro are posting their best months yet.
+You could mirror their moves in three taps.
+
+→ Open eToro
+→ Browse Popular Investors
+→ Copy from $10
+
+No charts to decode. No jargon.
+Just people who know what they're doing — and an easy way to follow them.
+
+[Start investing now →]
+
+P.S. Your deposit is yours whenever you want it. This is just a nudge in case you're ready to put it to work.
+
+— The eToro team
+
+Capital at risk. Past performance is not an indication of future results.
+        </div>
+      </div>
+    </div>
+
+    <!-- Push -->
+    <div class="copy-sample">
+      <div class="copy-sample-header">
+        <span class="copy-sample-label">Push Notification — Day 7 Social Proof</span>
+        <span class="copy-sample-tag">Activation</span>
+      </div>
+      <div class="copy-sample-body">
+        <div class="body-copy">
+Title: People are moving.
+
+Body: 14,200 investors copied @GreenTechFund this week. See why → [1 tap]
+        </div>
+      </div>
+    </div>
+
+    <!-- OOH -->
+    <div class="copy-sample">
+      <div class="copy-sample-header">
+        <span class="copy-sample-label">Out-of-Home — Billboard / Transit</span>
+        <span class="copy-sample-tag">Brand</span>
+      </div>
+      <div class="copy-sample-body">
+        <div class="headline" style="font-size:1.6rem;">Your first investment<br/>doesn't have to be a leap.</div>
+        <div class="subhead">Start from $10. Follow 30 million investors.<br/>eToro — invest in what moves you.</div>
+        <div style="margin-top:.75rem; font-size:.78rem; color:var(--muted);">Capital at risk. eToro is authorised and regulated by the FCA.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 6. CHANNEL PLAN ── -->
+  <section class="section">
+    <div class="section-label">06 — Channel Plan</div>
+    <h2>Where the campaign runs</h2>
+    <p class="section-intro">Each channel plays a distinct role in the funnel — no channel carries duplicate weight.</p>
+
+    <div class="channel-row">
+      <div>
+        <div class="channel-name">Paid Social</div>
+        <div class="channel-role">Awareness + Consideration</div>
+      </div>
+      <div class="channel-detail">Primary spend. Meta (Instagram/Facebook) and TikTok. Video-first creative for awareness; static carousel retargeting for consideration. Lookalike audiences built on deposited users. A/B test: story-led vs. feature-led creative.</div>
+    </div>
+    <div class="channel-row">
+      <div>
+        <div class="channel-name">Influencer</div>
+        <div class="channel-role">Trust + Reach</div>
+      </div>
+      <div class="channel-detail">10–15 mid-tier finance/lifestyle creators (100K–500K followers). Not polished ads — genuine "what I invest in and why" content. Creators disclose eToro partnership. Audience: Curious Newcomers and Values Investors.</div>
+    </div>
+    <div class="channel-row">
+      <div>
+        <div class="channel-name">CRM / Email</div>
+        <div class="channel-role">Activation + Retention</div>
+      </div>
+      <div class="channel-detail">7-day onboarding sequence for new registrations. Separate 5-email re-engagement flow for Passive Holders. Personalised by interest signal (tech, ESG, crypto, etc.) captured at registration. Monthly digest for active users.</div>
+    </div>
+    <div class="channel-row">
+      <div>
+        <div class="channel-name">In-App / Push</div>
+        <div class="channel-role">Conversion</div>
+      </div>
+      <div class="channel-detail">Tightly timed nudge sequence post-deposit. Social proof notifications ("X investors copied Y this week"). Feature spotlights tied to CopyTrader milestones. Opt-in only; frequency capped at 2/week.</div>
+    </div>
+    <div class="channel-row">
+      <div>
+        <div class="channel-name">OOH / DOOH</div>
+        <div class="channel-role">Brand fame</div>
+      </div>
+      <div class="channel-detail">Key financial districts and transport hubs in London, NYC, Tel Aviv. Simple, bold copy. No QR codes — pure brand. Supports paid social by increasing brand recognition and reducing CPC on retargeting.</div>
+    </div>
+    <div class="channel-row">
+      <div>
+        <div class="channel-name">Podcast / Sponsorship</div>
+        <div class="channel-role">Consideration</div>
+      </div>
+      <div class="channel-detail">Host-read ads on 5–8 personal finance and business podcasts. Custom copy per host voice. Message: simplicity + community. Include $10 start message and unique promo code per podcast for attribution.</div>
+    </div>
+  </section>
+
+  <!-- ── 7. KPIs ── -->
+  <section class="section">
+    <div class="section-label">07 — KPIs & Success Metrics</div>
+    <h2>How we know it's working</h2>
+    <p class="section-intro">Primary KPI: first-investment conversion rate from registered users.</p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-value">+25%</div>
+        <div class="kpi-label">First-investment rate (vs. control)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">&lt;£18</div>
+        <div class="kpi-label">Cost per first-time investor</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">40%</div>
+        <div class="kpi-label">Email open rate (onboarding seq.)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">3.5%</div>
+        <div class="kpi-label">CopyTrader activation from nudge flow</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">+18%</div>
+        <div class="kpi-label">30-day retention vs. baseline</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-value">4.2×</div>
+        <div class="kpi-label">Target ROAS (paid social)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 8. TIMELINE ── -->
+  <section class="section">
+    <div class="section-label">08 — Campaign Timeline</div>
+    <h2>12-week rollout</h2>
+    <p class="section-intro">Phased launch to allow for optimisation before full-scale media spend.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-phase">Weeks 1–2</div>
+        <div class="tl-content">
+          <h4>Pre-launch & setup</h4>
+          <p>Finalise creative assets, set up tracking & attribution, brief influencers, configure CRM flows, seed A/B variants in platform.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">Weeks 3–5</div>
+        <div class="tl-content">
+          <h4>Soft launch — Paid social + influencer</h4>
+          <p>Go live at 50% budget. Test awareness creatives (story-led vs. feature-led). Monitor CPM, CTR, and registration rate. Influencer content starts publishing. Pause underperforming variants by week 5.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">Weeks 6–9</div>
+        <div class="tl-content">
+          <h4>Full launch — All channels on</h4>
+          <p>Scale winning creative. Activate OOH/DOOH. Podcast sponsorships begin. CRM flows running for all new registrations. Push notification sequences live for Passive Holder segment.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">Weeks 10–12</div>
+        <div class="tl-content">
+          <h4>Optimise & extend</h4>
+          <p>Shift budget to highest-ROAS channels. Refresh creative for top placements. Run referral mechanic for active investors. Begin retention phase with monthly portfolio digest. Final performance read and learnings report.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr />
+
+  <!-- ── COMPLIANCE NOTE ── -->
+  <section class="section">
+    <div class="section-label">Compliance & Risk</div>
+    <h2>Regulatory considerations</h2>
+    <p class="section-intro">All copy is written with FCA, CySEC, and ASIC guidelines in mind. Key guardrails applied throughout:</p>
+    <div class="cards cards-2">
+      <div class="card">
+        <ul>
+          <li>All ads carry "Capital at risk" disclaimer</li>
+          <li>No guaranteed return claims anywhere in the funnel</li>
+          <li>Past performance disclaimers on all CopyTrader references</li>
+          <li>Influencer content clearly labelled as paid partnership</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul>
+          <li>CRM flows include unsubscribe at every touchpoint</li>
+          <li>Push notifications are opt-in only, frequency capped</li>
+          <li>Crypto messaging follows jurisdiction-specific rules</li>
+          <li>Legal review required before any asset goes live</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
